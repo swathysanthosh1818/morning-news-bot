@@ -1,15 +1,15 @@
-name: Morning News Digest
+name: Morning News + Weather Alert
 
 on:
   schedule:
     # 7:00 AM IST = 1:30 AM UTC
     - cron: "30 1 * * *"
 
-  # Also allows manual trigger from GitHub UI
+  # Manual trigger from GitHub UI
   workflow_dispatch:
 
 jobs:
-  send-news-digest:
+  send-morning-digest:
     runs-on: ubuntu-latest
 
     steps:
@@ -30,3 +30,11 @@ jobs:
           EMAIL_PASSWORD:  ${{ secrets.EMAIL_PASSWORD }}
           EMAIL_RECIPIENT: ${{ secrets.EMAIL_RECIPIENT }}
         run: python news_scraper.py
+
+      - name: 🌤️ Run Weather Alert Bot
+        env:
+          EMAIL_SENDER:         ${{ secrets.EMAIL_SENDER }}
+          EMAIL_PASSWORD:       ${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_RECIPIENT:      ${{ secrets.EMAIL_RECIPIENT }}
+          OPENWEATHER_API_KEY:  ${{ secrets.OPENWEATHER_API_KEY }}
+        run: python weather_alert.py
